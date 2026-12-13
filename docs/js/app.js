@@ -491,6 +491,9 @@
     if (!p.email || p.email === "sachin.sharma@example.com") {
       p.email = "bystudiokotlin@gmail.com";
     }
+    if (!p.linkedin || p.linkedin === "https://linkedin.com/") {
+      p.linkedin = "https://www.linkedin.com/in/sachin-sharma-5a311a30b";
+    }
     const links = [];
     if (p.email) {
       links.push(`<a class="btn btn-primary" href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>`);
