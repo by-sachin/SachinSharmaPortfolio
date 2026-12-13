@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sachin Sharma — GIS Analyst & Application Developer</title>
-  <meta name="description" content="Portfolio of Sachin Sharma — B.Tech CSE student, Management Trainee at OYU Green, GIS Analyst, Mobile Application Developer, and Project Coordinator." />
+  <title>Sachin Sharma — Studio Kotlin | Portfolio</title>
+  <meta name="description" content="Portfolio of Sachin Sharma — Studio Kotlin · B.Tech CSE, Management Trainee at OYU Green, GIS Analyst, Mobile Application Developer, and Project Coordinator." />
+  <link rel="icon" type="image/png" href="./assets/logo-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/logo-icon.png" />
+  <meta property="og:image" content="./assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -15,8 +18,9 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#hero" class="brand">
-        <span class="brand-mark" id="navInitials">SS</span>
+        <img src="./assets/logo-icon.png" alt="Studio Kotlin Logo" class="brand-logo" />
         <span class="brand-name" id="navName">Sachin Sharma</span>
+        <img src="./assets/logo-wide.png" alt="Studio Kotlin" class="brand-wide-pill" />
       </a>
 
       <nav class="nav-links" id="navLinks">
@@ -86,8 +90,11 @@
         </div>
 
         <aside class="hero-profile-card">
+          <div class="hero-logo-banner">
+            <img src="./assets/logo-wide.png" alt="Studio Kotlin" class="hero-brand-img" />
+          </div>
           <div class="profile-card-top">
-            <div class="profile-avatar" id="heroAvatar">SS</div>
+            <img src="./assets/logo-icon.png" alt="Studio Kotlin Icon" class="profile-avatar-img" />
             <div>
               <strong id="heroCardRole">Management Trainee</strong>
               <span id="heroLocation">Bhopal, India · South Africa Operations</span>
@@ -238,9 +245,14 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="contact-box">
-          <div>
-            <span class="section-kicker">Connect</span>
-            <h2>Get in Touch</h2>
+          <div class="contact-brand-col">
+            <div class="contact-heading-row">
+              <img src="./assets/logo-icon.png" alt="Studio Kotlin Logo" class="contact-logo-img" />
+              <div>
+                <span class="section-kicker">Connect</span>
+                <h2>Get in Touch</h2>
+              </div>
+            </div>
             <p>Available for GIS engineering, offline mobile app development, data dashboards, and technical coordination.</p>
           </div>
           <div class="contact-links" id="contactLinks"></div>
@@ -251,7 +263,10 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="footerYear"></span> <span id="footerName">Sachin Sharma</span></p>
+      <div class="footer-brand">
+        <img src="./assets/logo-wide.png" alt="Studio Kotlin" class="footer-logo-img" />
+        <p>© <span id="footerYear"></span> <span id="footerName">Sachin Sharma</span></p>
+      </div>
       <div class="footer-links">
         <button class="link-btn" id="footerLoginLink" type="button">Admin Login</button>
         <a href="#hero">Top ↑</a>
@@ -280,6 +295,7 @@
     <div class="modal modal-md">
       <button class="modal-close" data-close-modal="loginModal" type="button" aria-label="Close">✕</button>
       <div class="login-header">
+        <img src="./assets/logo-wide.png" alt="Studio Kotlin" class="modal-brand-img" />
         <span class="section-kicker">Admin Access</span>
         <h2>Sign In to Portfolio</h2>
         <p>Add or edit projects, certificates, achievements, and gallery photos.</p>
@@ -355,9 +371,12 @@
   <div class="modal-backdrop hidden" id="studioModal" role="dialog" aria-modal="true">
     <div class="modal modal-xl studio-modal">
       <div class="studio-topbar">
-        <div>
-          <span class="section-kicker">Admin Studio</span>
-          <h2>Manage Content</h2>
+        <div class="studio-brand-wrap">
+          <img src="./assets/logo-icon.png" alt="Studio Kotlin" class="studio-brand-img" />
+          <div>
+            <span class="section-kicker">Admin Studio</span>
+            <h2>Manage Content</h2>
+          </div>
         </div>
         <div class="studio-topbar-actions">
           <span class="badge" id="studioSyncStatus">Local Storage</span>
