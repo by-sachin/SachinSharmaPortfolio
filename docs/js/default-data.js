@@ -11,7 +11,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     summary: "A multi-skilled technology professional pursuing a Bachelor of Technology in Computer Science Engineering while working as a Management Trainee at OYU Green. Experienced in GIS analysis, spatial data management, field operations coordination, team recruitment and training, application development, and dashboard creation. Passionate about identifying real-world operational bottlenecks and independently engineering practical software and hardware solutions.",
     email: "sachin.sharma@example.com",
     phone: "",
-    github: "https://github.com/",
+    github: "https://github.com/by-sachin",
     linkedin: "https://linkedin.com/",
     positioning: [
       "GIS & Technology Specialist",

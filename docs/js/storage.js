@@ -221,7 +221,7 @@ const PortfolioStorage = (() => {
       guessedRepo = pathParts[0] || `${guessedOwner}.github.io`;
     }
     return {
-      owner: guessedOwner,
+      owner: guessedOwner || "by-sachin",
       repo: guessedRepo || "SachinSharmaPortfolio",
       branch: "main",
       basePath: "docs"
