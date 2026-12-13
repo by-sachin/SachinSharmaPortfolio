@@ -579,7 +579,7 @@
     const isGitHub = state.session && state.session.mode === "github";
 
     $("adminStatusDot").classList.toggle("online", isAdmin);
-    $("adminEntryLabel").textContent = isAdmin ? "Studio" : "Admin";
+    $("adminEntryLabel").textContent = isAdmin ? "Studio" : "Login";
     $("adminBanner").classList.toggle("hidden", !isAdmin);
 
     document.querySelectorAll(".admin-only").forEach((el) => {
@@ -1275,12 +1275,12 @@
       link.addEventListener("click", () => $("navLinks").classList.remove("open"));
     });
 
-    // Admin Entry Buttons
+    // Admin Entry Buttons -> Dedicated Login Page when logged out, Admin Studio when signed in
     const handleAdminClick = () => {
       if (state.session) {
         openStudio("projects");
       } else {
-        openLoginModal();
+        window.location.href = "./login.html";
       }
     };
     $("adminEntryBtn").addEventListener("click", handleAdminClick);
@@ -1498,7 +1498,7 @@
     // Direct admin login shortcut via URL (#login or ?admin=1)
     if (window.location.hash === "#login" || window.location.hash === "#admin" || window.location.search.includes("admin=1")) {
       if (state.session) openStudio("projects");
-      else openLoginModal();
+      else window.location.href = "./login.html";
     }
   }
 
