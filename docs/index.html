@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sachin Sharma — GIS Analyst, Application Developer & Project Coordinator</title>
+  <meta name="description" content="Portfolio of Sachin Sharma — B.Tech CSE student, Management Trainee at OYU Green, GIS Analyst, Offline Mobile App Developer, and Technical Project Coordinator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-mark" id="navInitials">SS</span>
+        <span class="brand-text">
+          <strong id="navName">Sachin Sharma</strong>
+          <small>GIS · Apps · Operations</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <span class="theme-icon" id="themeIcon">☀</span>
+        </button>
+        <button class="btn btn-admin" id="adminEntryBtn" type="button">
+          <span class="status-dot" id="adminStatusDot"></span>
+          <span id="adminEntryLabel">Admin Login</span>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Live Bar (visible only when logged in) -->
+  <div class="admin-banner hidden" id="adminBanner">
+    <div class="container admin-banner-inner">
+      <div class="admin-banner-info">
+        <span class="pill pill-emerald" id="adminModePill">Admin Active</span>
+        <span id="adminModeDesc">Signed in. You can add, edit, or delete content directly from sections or Admin Studio.</span>
+      </div>
+      <div class="admin-banner-actions">
+        <button class="btn btn-sm btn-primary" id="openStudioBtn" type="button">Open Admin Studio</button>
+        <button class="btn btn-sm btn-emerald hidden" id="quickPublishBtn" type="button">Publish Live to GitHub</button>
+        <button class="btn btn-sm btn-ghost" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span id="heroRoleBadge">Management Trainee at OYU Green · B.Tech CSE '27</span>
+          </div>
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text" id="heroName">Sachin Sharma</span>
+          </h1>
+          <p class="hero-headline" id="heroHeadline">
+            B.Tech CSE · GIS Analyst · Application Developer · Project Coordinator
+          </p>
+          <p class="hero-tagline" id="heroTagline">
+            Building practical geospatial tools, offline-first mobile applications, and automated operational workflows.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#gallery" class="btn btn-outline">View Photo Gallery</a>
+            <button class="btn btn-ghost" id="heroAdminBtn" type="button">Admin Upload / Login</button>
+          </div>
+          <div class="hero-meta" id="heroPositioning"></div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-header">
+            <span class="mono-label">SYS // PROFILE TELEMETRY</span>
+            <span class="coord-chip">23.2599° N, 77.4126° E</span>
+          </div>
+          <div class="stat-grid" id="heroStats">
+            <div class="stat-box">
+              <strong id="statProjects">4</strong>
+              <span>Projects Built</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statCertificates">3</strong>
+              <span>Trainings & Certs</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statAchievements">3</strong>
+              <span>Achievements</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statGallery">2</strong>
+              <span>Gallery Captures</span>
+            </div>
+          </div>
+          <div class="hero-card-footer">
+            <div>
+              <small>Active Base</small>
+              <p id="heroLocation">Bhopal, India · South Africa Project Operations</p>
+            </div>
+            <div>
+              <small>Joined OYU Green</small>
+              <p id="heroJoining">13 October 2026</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About, Education & Skills -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 // OVERVIEW</span>
+            <h2>About, Education & Core Skills</h2>
+          </div>
+          <button class="btn btn-sm btn-outline admin-only hidden" data-studio-tab="profile" type="button">Edit Profile</button>
+        </div>
+
+        <div class="about-grid">
+          <div class="card about-summary-card">
+            <h3>Professional Summary</h3>
+            <p id="aboutSummary"></p>
+            <div class="education-block">
+              <h4>Educational Background</h4>
+              <div class="timeline" id="educationList"></div>
+            </div>
+          </div>
+
+          <div class="card skills-card">
+            <h3>Technical & Operational Stack</h3>
+            <div class="skills-groups" id="skillsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 // CAREER EXPERIENCE</span>
+            <h2>Professional Experience</h2>
+          </div>
+        </div>
+        <div id="experienceList"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 // ENGINEERING & GIS WORK</span>
+            <h2>Projects</h2>
+            <p class="section-sub">Independent software builds, GIS automation dashboards, and embedded hardware systems.</p>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-sm btn-primary admin-only hidden" id="addProjectQuickBtn" type="button">+ Add Project</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="projectFilters"></div>
+        <div class="cards-grid projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="section section-alt" id="certificates">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">04 // CREDENTIALS & TRAINING</span>
+            <h2>Certificates & Technical Training</h2>
+            <p class="section-sub">Verified technical programs and certifications across Data Science, Cybersecurity, and Cloud/Office tooling.</p>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-sm btn-primary admin-only hidden" id="addCertQuickBtn" type="button">+ Add Certificate</button>
+          </div>
+        </div>
+        <div class="cards-grid certs-grid" id="certificatesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">05 // IMPACT & MILESTONES</span>
+            <h2>Achievements</h2>
+            <p class="section-sub">Key operational innovations, software launches, and leadership milestones.</p>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-sm btn-primary admin-only hidden" id="addAchievementQuickBtn" type="button">+ Add Achievement</button>
+          </div>
+        </div>
+        <div class="cards-grid achievements-grid" id="achievementsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Section with Text Overlay & Captions -->
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">06 // VISUAL JOURNAL</span>
+            <h2>Photo Gallery & Stories</h2>
+            <p class="section-sub">Field operations, GIS mapping snapshots, hardware prototypes, and milestones — each paired with descriptive context.</p>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-sm btn-primary admin-only hidden" id="addGalleryQuickBtn" type="button">+ Upload Photo & Text</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="galleryFilters"></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <span class="section-kicker">07 // CONNECT</span>
+            <h2>Let's Collaborate</h2>
+            <p>Open to GIS & geospatial engineering challenges, offline-first mobile app development, automation dashboards, and technical project coordination.</p>
+          </div>
+          <div class="contact-links" id="contactLinks"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="footerYear"></span> <span id="footerName">Sachin Sharma</span>. Built for GitHub Pages with Live Admin CMS.</p>
+      <div class="footer-links">
+        <button class="link-btn" id="footerLoginLink" type="button">Admin Login</button>
+        <a href="#hero">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: Project Detail View
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="projectDetailModal" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <button class="modal-close" data-close-modal="projectDetailModal" type="button" aria-label="Close">✕</button>
+      <div id="projectDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: Gallery / Certificate Lightbox
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="modal modal-xl lightbox-modal">
+      <button class="modal-close" data-close-modal="lightboxModal" type="button" aria-label="Close">✕</button>
+      <div id="lightboxBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: Dedicated Admin Login Page
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true">
+    <div class="modal modal-md login-modal">
+      <button class="modal-close" data-close-modal="loginModal" type="button" aria-label="Close">✕</button>
+      <div class="login-header">
+        <span class="section-kicker">PORTFOLIO ADMIN ACCESS</span>
+        <h2>Sign In to Manage Portfolio</h2>
+        <p>Upload new projects, certificates, achievements, and gallery photos with text.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="github" type="button">GitHub Live Sync</button>
+        <button class="auth-tab" data-auth-tab="local" type="button">Local Admin Mode</button>
+      </div>
+
+      <!-- GitHub Live Login Form -->
+      <form class="auth-panel" id="githubLoginForm">
+        <div class="info-callout">
+          <strong>Live GitHub Publishing:</strong> Sign in with a GitHub Personal Access Token (Contents: Read & Write) to publish edits and uploaded photos directly to your live GitHub Pages site for all visitors.
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="ghOwner">GitHub Username</label>
+            <input type="text" id="ghOwner" placeholder="e.g. sachinsharma" required />
+          </div>
+          <div class="form-group">
+            <label for="ghRepo">Repository Name</label>
+            <input type="text" id="ghRepo" placeholder="e.g. SachinSharmaPortfolio" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="ghBranch">Branch</label>
+            <input type="text" id="ghBranch" value="main" required />
+          </div>
+          <div class="form-group">
+            <label for="ghBasePath">Website Folder in Repo</label>
+            <select id="ghBasePath">
+              <option value="docs">docs/ (Android project repo)</option>
+              <option value="">/ (Website-only repo root)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ghToken">GitHub Personal Access Token (PAT)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_... or ghp_..." required />
+          <small class="field-hint">Never stored in source code. Kept only in your browser session (or local storage if checked below).</small>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="ghRemember" />
+          <span>Keep me signed in on this browser</span>
+        </label>
+        <div class="form-error hidden" id="ghLoginError"></div>
+        <button class="btn btn-primary btn-full" id="ghLoginSubmit" type="submit">Connect & Open Admin Studio</button>
+      </form>
+
+      <!-- Local Admin Login / Setup Form -->
+      <form class="auth-panel hidden" id="localLoginForm">
+        <div class="info-callout" id="localAuthCallout">
+          <strong>Local Admin Mode:</strong> Saves changes and uploaded photos in this browser (IndexedDB). Great for instant offline editing & testing before pushing to GitHub.
+        </div>
+        <div class="form-group">
+          <label for="localUser">Admin Username</label>
+          <input type="text" id="localUser" placeholder="e.g. sachin" required />
+        </div>
+        <div class="form-group">
+          <label for="localPass">Password / PIN</label>
+          <input type="password" id="localPass" placeholder="Minimum 4 characters" required />
+        </div>
+        <div class="form-error hidden" id="localLoginError"></div>
+        <button class="btn btn-primary btn-full" id="localLoginSubmit" type="submit">Sign In Locally</button>
+        <div class="local-auth-footer">
+          <button class="link-btn hidden" id="resetLocalCredsBtn" type="button">Reset local admin credentials</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: Full Admin CMS Studio
+       ========================================================= -->
+  <div class="modal-backdrop hidden" id="studioModal" role="dialog" aria-modal="true">
+    <div class="modal modal-xl studio-modal">
+      <div class="studio-topbar">
+        <div>
+          <span class="section-kicker">ADMIN CMS STUDIO</span>
+          <h2>Manage Portfolio Content</h2>
+        </div>
+        <div class="studio-topbar-actions">
+          <span class="pill" id="studioSyncStatus">Local Browser Mode</span>
+          <button class="btn btn-sm btn-emerald hidden" id="studioPublishBtn" type="button">Publish Live to GitHub</button>
+          <button class="modal-close static-close" data-close-modal="studioModal" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="studio-tabs" id="studioTabs">
+        <button class="studio-tab active" data-tab="projects" type="button">Projects</button>
+        <button class="studio-tab" data-tab="certificates" type="button">Certificates</button>
+        <button class="studio-tab" data-tab="achievements" type="button">Achievements</button>
+        <button class="studio-tab" data-tab="gallery" type="button">Photo Gallery</button>
+        <button class="studio-tab" data-tab="profile" type="button">Profile & Backup</button>
+      </div>
+
+      <div class="studio-body" id="studioBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="./js/default-data.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
