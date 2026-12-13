@@ -179,7 +179,9 @@
 
   function renderProfile() {
     const p = state.data.profile;
+    $("navInitials").textContent = p.initials || "SS";
     $("navName").textContent = p.name || "Sachin Sharma";
+    $("heroAvatar").textContent = p.initials || "SS";
     $("heroName").textContent = p.name || "Sachin Sharma";
     $("heroHeadline").textContent = p.headline || "";
     $("heroTagline").textContent = p.tagline || "";

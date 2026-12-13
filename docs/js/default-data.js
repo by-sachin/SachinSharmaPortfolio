@@ -3,7 +3,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
   profile: {
     name: "Sachin Sharma",
     initials: "SS",
-    headline: "B.Tech CSE · GIS Analyst · Application Developer · Project Coordinator",
+    headline: "Founder, Studio Kotlin · B.Tech CSE · GIS Analyst · Application Developer",
     tagline: "Building practical geospatial tools, offline-first mobile applications, and automated operational workflows.",
     currentRole: "Management Trainee at OYU Green",
     location: "Bhopal, India · South Africa Project Operations",
