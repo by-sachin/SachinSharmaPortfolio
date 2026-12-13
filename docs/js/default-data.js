@@ -13,6 +13,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     phone: "",
     github: "https://github.com/by-sachin",
     linkedin: "https://linkedin.com/",
+    instagram: "https://www.instagram.com/studiokotlin?hvrq=MTd6ZTJ3cG5zdjk0eQ%3D%3D",
     positioning: [
       "GIS & Technology Specialist",
       "Application Developer",

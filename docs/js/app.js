@@ -510,7 +510,17 @@
         `<a class="btn btn-outline" href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
       );
     }
+    if (p.instagram) {
+      links.push(
+        `<a class="btn btn-outline" href="${escapeHtml(p.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>`
+      );
+    }
     $("contactLinks").innerHTML = links.join("");
+    const footerIg = $("footerInstagramLink");
+    if (footerIg) {
+      footerIg.href = p.instagram || "https://www.instagram.com/studiokotlin?hvrq=MTd6ZTJ3cG5zdjk0eQ%3D%3D";
+      footerIg.classList.toggle("hidden", !p.instagram);
+    }
   }
 
   // ---------- Modals: Project Detail & Lightbox ----------
@@ -1188,6 +1198,10 @@
               <input id="profLinkedin" value="${escapeHtml(p.linkedin || "")}" />
             </div>
           </div>
+          <div class="form-group">
+            <label for="profInstagram">Instagram URL</label>
+            <input id="profInstagram" value="${escapeHtml(p.instagram || "")}" placeholder="https://www.instagram.com/..." />
+          </div>
           <button class="btn btn-primary btn-full" type="submit">Save Profile Details</button>
         </form>
 
@@ -1220,7 +1234,8 @@
         location: $("profLocation").value.trim(),
         email: $("profEmail").value.trim(),
         github: $("profGithub").value.trim(),
-        linkedin: $("profLinkedin").value.trim()
+        linkedin: $("profLinkedin").value.trim(),
+        instagram: $("profInstagram").value.trim()
       };
       await persistData("Update profile details");
     };
