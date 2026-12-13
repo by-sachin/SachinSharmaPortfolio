@@ -91,10 +91,12 @@
     const p = state.data.profile;
     $("navInitials").textContent = p.initials || "SS";
     $("navName").textContent = p.name || "Sachin Sharma";
+    $("heroAvatar").textContent = p.initials || "SS";
     $("heroName").textContent = p.name || "Sachin Sharma";
     $("heroHeadline").textContent = p.headline || "";
     $("heroTagline").textContent = p.tagline || "";
     $("heroRoleBadge").textContent = p.currentRole || "Management Trainee at OYU Green";
+    $("heroCardRole").textContent = p.currentRole || "Management Trainee at OYU Green";
     $("heroLocation").textContent = p.location || "";
     $("heroJoining").textContent = p.joiningDate || "";
     $("aboutSummary").textContent = p.summary || "";
@@ -105,11 +107,6 @@
     $("statCertificates").textContent = (state.data.certificates || []).length;
     $("statAchievements").textContent = (state.data.achievements || []).length;
     $("statGallery").textContent = (state.data.gallery || []).length;
-
-    const posEl = $("heroPositioning");
-    posEl.innerHTML = (p.positioning || [])
-      .map((item) => `<span class="pill">${escapeHtml(item)}</span>`)
-      .join("");
   }
 
   function renderEducationAndSkills() {
@@ -146,12 +143,12 @@
         <article class="exp-card">
           <div class="exp-header">
             <div>
-              <h3>${escapeHtml(exp.role)} — <span class="gradient-text">${escapeHtml(exp.company)}</span></h3>
+              <h3>${escapeHtml(exp.role)} — ${escapeHtml(exp.company)}</h3>
               <p class="section-sub">${escapeHtml(exp.overview)}</p>
             </div>
-            <div style="text-align:right">
-              <span class="pill pill-emerald">${escapeHtml(exp.period)}</span>
-              <div class="mono-label" style="margin-top:0.4rem">${escapeHtml(exp.location)}</div>
+            <div class="exp-meta">
+              <span class="badge badge-accent">${escapeHtml(exp.period)}</span>
+              <div style="margin-top:0.35rem">${escapeHtml(exp.location)}</div>
             </div>
           </div>
           <div class="exp-pillars">
@@ -204,20 +201,17 @@
       .map(
         (p) => `
         <article class="item-card">
-          <div class="card-media" data-view-project="${escapeHtml(p.id)}">
-            ${
-              p.image
-                ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" />`
-                : `<div class="media-placeholder">
-                    <span>${escapeHtml(p.category || "Project")}</span>
-                    <div>${escapeHtml(p.title)}</div>
-                   </div>`
-            }
-          </div>
+          ${
+            p.image
+              ? `<div class="card-media" data-view-project="${escapeHtml(p.id)}">
+                   <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+                 </div>`
+              : ""
+          }
           <div class="card-body">
             <div class="card-top-meta">
-              <span class="pill pill-emerald">${escapeHtml(p.category || "Project")}</span>
-              <span class="mono-label">${escapeHtml(p.date || "")}</span>
+              <span class="badge badge-accent">${escapeHtml(p.category || "Project")}</span>
+              <span class="card-date">${escapeHtml(p.date || "")}</span>
             </div>
             <h3>${escapeHtml(p.title)}</h3>
             <div class="card-role">${escapeHtml(p.role || "")}</div>
@@ -248,7 +242,7 @@
     const grid = $("certificatesGrid");
 
     if (certs.length === 0) {
-      grid.innerHTML = `<div class="card"><p class="card-desc">No certificates added yet.</p></div>`;
+      grid.innerHTML = `<div class="surface-card"><p class="card-desc">No certificates added yet.</p></div>`;
       return;
     }
 
@@ -256,29 +250,28 @@
       .map(
         (c) => `
         <article class="item-card">
-          <div class="card-media" data-lightbox="cert:${escapeHtml(c.id)}">
-            ${
-              c.image
-                ? `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" />`
-                : `<div class="media-placeholder">
-                    <span>CERTIFICATE</span>
-                    <div>${escapeHtml(c.issuer || "Verified Training")}</div>
-                   </div>`
-            }
-          </div>
+          ${
+            c.image
+              ? `<div class="card-media" data-lightbox="cert:${escapeHtml(c.id)}">
+                   <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" />
+                 </div>`
+              : ""
+          }
           <div class="card-body">
             <div class="card-top-meta">
-              <span class="pill pill-emerald">${escapeHtml(c.issuer || "Training")}</span>
-              <span class="mono-label">${escapeHtml(c.date || "")}</span>
+              <span class="badge badge-accent">${escapeHtml(c.issuer || "Training")}</span>
+              <span class="card-date">${escapeHtml(c.date || "")}</span>
             </div>
             <h3>${escapeHtml(c.title)}</h3>
-            ${c.credentialId ? `<div class="mono-label" style="margin-bottom:0.4rem">ID: ${escapeHtml(c.credentialId)}</div>` : ""}
+            ${c.credentialId ? `<div class="card-date" style="margin-bottom:0.4rem">Credential ID: ${escapeHtml(c.credentialId)}</div>` : ""}
             <p class="card-desc">${escapeHtml(c.description || "")}</p>
             <div class="card-footer-actions">
               ${
                 c.verifyUrl
-                  ? `<a class="btn btn-sm btn-outline" href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noopener noreferrer">Verify Link ↗</a>`
-                  : `<button class="btn btn-sm btn-outline" data-lightbox="cert:${escapeHtml(c.id)}" type="button">Inspect</button>`
+                  ? `<a class="btn btn-sm btn-outline" href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noopener noreferrer">Verify ↗</a>`
+                  : c.image
+                  ? `<button class="btn btn-sm btn-outline" data-lightbox="cert:${escapeHtml(c.id)}" type="button">View Certificate</button>`
+                  : `<span class="card-date">Verified Program</span>`
               }
               ${
                 isAdmin
@@ -301,7 +294,7 @@
     const grid = $("achievementsGrid");
 
     if (list.length === 0) {
-      grid.innerHTML = `<div class="card"><p class="card-desc">No achievements added yet.</p></div>`;
+      grid.innerHTML = `<div class="surface-card"><p class="card-desc">No achievements added yet.</p></div>`;
       return;
     }
 
@@ -318,8 +311,8 @@
           }
           <div class="card-body">
             <div class="card-top-meta">
-              <span class="pill pill-emerald">${escapeHtml(a.category || "Achievement")}</span>
-              <span class="mono-label">${escapeHtml(a.date || "")}</span>
+              <span class="badge badge-accent">${escapeHtml(a.category || "Achievement")}</span>
+              <span class="card-date">${escapeHtml(a.date || "")}</span>
             </div>
             <h3>${escapeHtml(a.title)}</h3>
             <div class="card-role">${escapeHtml(a.organization || "")}</div>
@@ -377,15 +370,12 @@
             ${
               g.image
                 ? `<img src="${escapeHtml(g.image)}" alt="${escapeHtml(g.title)}" loading="lazy" />`
-                : `<div class="media-placeholder" style="height:100%;display:grid;place-items:center;">
-                     <div>
-                       <span>PHOTO + TEXT SLOT</span>
-                       <div>Upload your photo in Admin Studio</div>
-                     </div>
+                : `<div class="gallery-empty-frame">
+                     <span>Upload a photo from Admin Studio</span>
                    </div>`
             }
             <div class="gallery-overlay-text">
-              <span class="pill">${escapeHtml(g.category || "Gallery")}</span>
+              <span class="badge">${escapeHtml(g.category || "Gallery")}</span>
               <h3>${escapeHtml(g.title)}</h3>
             </div>
           </div>
@@ -502,7 +492,7 @@
     const isGitHub = state.session && state.session.mode === "github";
 
     $("adminStatusDot").classList.toggle("online", isAdmin);
-    $("adminEntryLabel").textContent = isAdmin ? "Admin Studio" : "Admin Login";
+    $("adminEntryLabel").textContent = isAdmin ? "Studio" : "Admin";
     $("adminBanner").classList.toggle("hidden", !isAdmin);
 
     document.querySelectorAll(".admin-only").forEach((el) => {
@@ -514,12 +504,12 @@
         ? `GitHub Live (${state.session.owner}/${state.session.repo})`
         : `Local Admin (${state.session.username})`;
       $("adminModeDesc").textContent = isGitHub
-        ? "Changes can be published directly to your live GitHub Pages repository."
-        : "Changes are saved locally in this browser. Connect GitHub Live Sync to publish worldwide.";
+        ? "Changes publish directly to your live GitHub repository."
+        : "Changes are saved locally in this browser.";
       $("quickPublishBtn").classList.toggle("hidden", !isGitHub);
 
       $("studioSyncStatus").textContent = isGitHub
-        ? `Connected: ${state.session.owner}/${state.session.repo} (${state.session.branch})`
+        ? `Connected: ${state.session.owner}/${state.session.repo}`
         : "Local Browser Storage";
       $("studioPublishBtn").classList.toggle("hidden", !isGitHub);
     }
@@ -1202,7 +1192,6 @@
       }
     };
     $("adminEntryBtn").addEventListener("click", handleAdminClick);
-    $("heroAdminBtn").addEventListener("click", handleAdminClick);
     $("footerLoginLink").addEventListener("click", handleAdminClick);
     $("openStudioBtn").addEventListener("click", () => openStudio("projects"));
 
