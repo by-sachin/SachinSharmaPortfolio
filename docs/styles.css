@@ -1211,70 +1211,57 @@ h1, h2, h3, h4, h5 {
   border-color: rgba(239, 68, 68, 0.6);
 }
 
-/* ---------------- Live Interactive Tech Fox Companion ---------------- */
+/* ---------------- Live Studio Kotlin Bird Companion ---------------- */
 .tech-companion {
   position: fixed;
   top: 0;
   left: 0;
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   z-index: 60;
   pointer-events: none;
   will-change: transform;
-  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.14));
-  transition: opacity 0.2s ease;
+  color: var(--text);
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
 .tech-companion.hidden-pet {
   opacity: 0;
 }
 
-.fox-svg {
+.bird-svg {
   width: 100%;
   height: 100%;
   overflow: visible;
   transition: transform 0.22s ease;
+  animation: birdHover 2.8s ease-in-out infinite;
 }
 
-.tech-companion.is-perked .fox-svg {
-  transform: scale(1.1);
+.tech-companion.is-moving .bird-svg {
+  animation: birdGlide 0.45s ease-in-out infinite;
 }
 
-.tech-companion.is-hopping .fox-svg {
-  transform: translateY(-9px) scale(1.08);
+.tech-companion.is-perked {
+  color: var(--accent);
 }
 
-.fox-tail {
-  transform-origin: 54px 52px;
-  animation: foxTailWag 1.8s ease-in-out infinite;
+.tech-companion.is-perked .bird-svg {
+  transform: scale(1.12);
 }
 
-.tech-companion.is-moving .fox-tail {
-  animation-duration: 0.45s;
+.tech-companion.is-hopping .bird-svg {
+  transform: translateY(-10px) scale(1.12);
 }
 
-.fox-eyes {
-  transform-origin: 40px 32px;
-  animation: foxBlink 4.6s infinite;
+@keyframes birdHover {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
 }
 
-.fox-pulse {
-  animation: foxPulse 2s ease-in-out infinite;
-}
-
-@keyframes foxTailWag {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(10deg); }
-}
-
-@keyframes foxBlink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.12); }
-}
-
-@keyframes foxPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
+@keyframes birdGlide {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.92); }
 }
 
 /* ---------------- Responsive ---------------- */

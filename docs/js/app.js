@@ -73,12 +73,10 @@
     });
   }
 
-  // ---------- Live Interactive Tech Fox Companion ----------
+  // ---------- Live Studio Kotlin Bird Companion ----------
   function initTechCompanion() {
     const pet = $("techCompanion");
     const toggleBtn = $("petToggle");
-    const eyeLeft = $("foxEyeLeft");
-    const eyeRight = $("foxEyeRight");
     if (!pet) return;
 
     let enabled = localStorage.getItem("sp_pet_enabled") !== "false";
@@ -92,7 +90,7 @@
       pet.classList.toggle("hidden-pet", !enabled);
       if (toggleBtn) {
         toggleBtn.style.opacity = enabled ? "1" : "0.45";
-        toggleBtn.title = enabled ? "Hide Tech Fox companion" : "Show Tech Fox companion";
+        toggleBtn.title = enabled ? "Hide cursor bird companion" : "Show cursor bird companion";
       }
     }
 
@@ -129,31 +127,21 @@
 
     function tick(now) {
       if (enabled) {
-        const targetX = Math.min(window.innerWidth - 64, Math.max(12, mouseX + 26));
-        const targetY = Math.min(window.innerHeight - 64, Math.max(12, mouseY + 26));
+        const targetX = Math.min(window.innerWidth - 60, Math.max(12, mouseX + 24));
+        const targetY = Math.min(window.innerHeight - 60, Math.max(12, mouseY + 24));
 
         const dx = targetX - petX;
         const dy = targetY - petY;
-        petX += dx * 0.11;
-        petY += dy * 0.11;
+        petX += dx * 0.12;
+        petY += dy * 0.12;
 
         const speed = Math.hypot(dx, dy);
         pet.classList.toggle("is-moving", speed > 2.2);
 
         const idleBob = speed < 1.5 ? Math.sin(now * 0.004) * 3 : 0;
-        const tilt = Math.max(-14, Math.min(14, dx * 0.16));
+        const tilt = Math.max(-18, Math.min(18, dx * 0.18));
 
         pet.style.transform = `translate3d(${petX.toFixed(1)}px, ${(petY + idleBob).toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
-
-        // Live pupil tracking toward cursor
-        if (eyeLeft && eyeRight) {
-          const lookX = Math.max(-2.1, Math.min(2.1, (mouseX - (petX + 27)) * 0.03));
-          const lookY = Math.max(-1.6, Math.min(1.6, (mouseY - (petY + 22)) * 0.03));
-          eyeLeft.setAttribute("cx", (32 + lookX).toFixed(2));
-          eyeLeft.setAttribute("cy", (32 + lookY).toFixed(2));
-          eyeRight.setAttribute("cx", (48 + lookX).toFixed(2));
-          eyeRight.setAttribute("cy", (32 + lookY).toFixed(2));
-        }
       }
       rafId = requestAnimationFrame(tick);
     }

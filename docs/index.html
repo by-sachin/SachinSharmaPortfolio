@@ -31,8 +31,10 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="petToggle" type="button" title="Toggle Tech Fox companion" aria-label="Toggle Tech Fox companion">
-          🦊
+        <button class="icon-btn" id="petToggle" type="button" title="Toggle cursor bird companion" aria-label="Toggle cursor bird companion">
+          <svg width="16" height="16" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M56 12 L88 28 L69 36 L75 53 Q79 71 58 76 L26 87 L37 59 L12 48 Z M56 23 L71 29 L51 35 Z M31 47 L63 37 L68 56 Z M43 60 L63 64 L37 78 Z"/>
+          </svg>
         </button>
         <button class="icon-btn" id="themeToggle" type="button" title="Switch theme" aria-label="Toggle theme">
           <span id="themeIcon">☾</span>
@@ -382,41 +384,16 @@
 
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- Live Interactive Tech Fox Companion -->
+  <!-- Live Studio Kotlin Origami Bird Companion -->
   <div class="tech-companion" id="techCompanion" aria-hidden="true">
-    <svg class="fox-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Tail -->
-      <g class="fox-tail">
-        <path d="M56 54 C69 52, 75 40, 70 31 C65 36, 59 42, 54 47 Z" fill="var(--accent)" opacity="0.9"/>
-        <path d="M70 31 C67 33, 64 36, 62 39 L69 36 Z" fill="#ffffff" opacity="0.9"/>
-      </g>
-      <!-- Body -->
-      <path d="M26 48 C26 40, 54 40, 54 48 L52 63 C52 66, 28 66, 28 63 Z" fill="var(--surface)" stroke="var(--text)" stroke-width="2.2"/>
-      <path d="M35 48 L45 48 L43 62 L37 62 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
-      <!-- Circuit chest node -->
-      <circle cx="40" cy="54" r="2.2" fill="var(--accent)" class="fox-pulse"/>
-      <!-- Ears -->
-      <polygon points="21,30 17,11 33,22" fill="var(--surface)" stroke="var(--text)" stroke-width="2.2" stroke-linejoin="round"/>
-      <polygon points="22,26 20,16 29,22" fill="var(--accent)"/>
-      <polygon points="59,30 63,11 47,22" fill="var(--surface)" stroke="var(--text)" stroke-width="2.2" stroke-linejoin="round"/>
-      <polygon points="58,26 60,16 51,22" fill="var(--accent)"/>
-      <!-- Antenna -->
-      <line x1="40" y1="20" x2="40" y2="12" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="40" cy="10" r="2.6" fill="var(--accent)" class="fox-pulse"/>
-      <!-- Head -->
-      <polygon points="40,47 18,34 23,20 57,20 62,34" fill="var(--surface)" stroke="var(--text)" stroke-width="2.2" stroke-linejoin="round"/>
-      <!-- Tech Visor -->
-      <rect x="24" y="26" width="32" height="12" rx="6" fill="#0f172a"/>
-      <!-- Live Tracking Eyes -->
-      <g class="fox-eyes">
-        <circle cx="32" cy="32" r="3.1" fill="#38bdf8" id="foxEyeLeft"/>
-        <circle cx="48" cy="32" r="3.1" fill="#38bdf8" id="foxEyeRight"/>
-      </g>
-      <!-- Nose -->
-      <polygon points="38,41 42,41 40,44" fill="var(--accent)"/>
-      <!-- Paws -->
-      <ellipse cx="33" cy="64" rx="4" ry="2.5" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8"/>
-      <ellipse cx="47" cy="64" rx="4" ry="2.5" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8"/>
+    <svg class="bird-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        class="bird-body"
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M56 12 L88 28 L69 36 L75 53 Q79 71 58 76 L26 87 L37 59 L12 48 Z M56 23 L71 29 L51 35 Z M31 47 L63 37 L68 56 Z M43 60 L63 64 L37 78 Z"
+        fill="currentColor"
+      />
     </svg>
   </div>
 
