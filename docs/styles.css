@@ -288,9 +288,9 @@ h1, h2, h3, h4, h5 {
 }
 
 .brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
   object-fit: cover;
   border: 1px solid var(--border);
 }
