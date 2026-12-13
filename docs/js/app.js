@@ -1290,9 +1290,7 @@
     $("logoutBtn").addEventListener("click", () => {
       PortfolioStorage.logout();
       state.session = null;
-      closeModal("studioModal");
-      renderAll();
-      toast("Signed out of Admin mode.");
+      window.location.replace("./login.html");
     });
 
     // Quick Add buttons inside sections
@@ -1487,18 +1485,22 @@
   }
 
   async function init() {
+    state.session = PortfolioStorage.getSession();
+    if (!state.session || !state.session.username) {
+      window.location.replace("./login.html");
+      return;
+    }
+
     initTheme();
     initTechCompanion();
     bindEvents();
-    state.session = PortfolioStorage.getSession();
     const loaded = await PortfolioStorage.loadPortfolioData();
     state.data = loaded.data;
     renderAll();
 
-    // Direct admin login shortcut via URL (#login or ?admin=1)
-    if (window.location.hash === "#login" || window.location.hash === "#admin" || window.location.search.includes("admin=1")) {
-      if (state.session) openStudio("projects");
-      else window.location.href = "./login.html";
+    // Direct admin studio shortcut via URL (?admin=1 or #admin)
+    if (window.location.hash === "#admin" || window.location.search.includes("admin=1")) {
+      openStudio("projects");
     }
   }
 

@@ -21,7 +21,7 @@
       </a>
 
       <div class="nav-actions">
-        <a href="./index.html" class="btn btn-sm btn-ghost">← Back to Portfolio</a>
+        <a href="./index.html" id="backToPortfolioBtn" class="btn btn-sm btn-ghost hidden">View Portfolio →</a>
         <button class="icon-btn" id="petToggle" type="button" title="Toggle cursor bird companion" aria-label="Toggle cursor bird companion">
           <img class="pet-toggle-icon" src="./assets/cursor-bird.png?v=1" alt="" aria-hidden="true" />
         </button>
@@ -35,17 +35,18 @@
   <main class="login-page-main">
     <div class="login-card">
       <div class="login-header">
-        <span class="section-kicker">Portfolio CMS</span>
-        <h1>Admin Login</h1>
-        <p>Sign in to add or edit projects, certificates, achievements, and gallery photos.</p>
+        <span class="section-kicker">Private Portfolio</span>
+        <h1>Sign In</h1>
+        <p>Enter your username and password to access Sachin Sharma's portfolio.</p>
       </div>
 
       <!-- Shown when user is already signed in -->
       <div class="already-signed-in hidden" id="alreadySignedInBox">
         <div class="info-callout" id="activeSessionSummary"></div>
         <div class="login-active-actions">
-          <a href="./index.html?admin=1" class="btn btn-primary btn-full">Open Admin Studio</a>
-          <button class="btn btn-outline btn-full" id="signOutHereBtn" type="button">Sign Out</button>
+          <a href="./index.html" class="btn btn-primary btn-full">Open Portfolio</a>
+          <a href="./index.html?admin=1" class="btn btn-outline btn-full">Open Admin Studio</a>
+          <button class="btn btn-ghost btn-full" id="signOutHereBtn" type="button">Sign Out</button>
         </div>
       </div>
 
@@ -71,7 +72,7 @@
           </div>
 
           <label class="checkbox-row">
-            <input type="checkbox" id="loginRemember" checked />
+            <input type="checkbox" id="loginRemember" />
             <span>Keep me signed in on this browser</span>
           </label>
 
@@ -199,10 +200,12 @@
       function renderSessionState() {
         const session = PortfolioStorage.getSession();
         if (session) {
+          $("backToPortfolioBtn").classList.remove("hidden");
           $("alreadySignedInBox").classList.remove("hidden");
           $("loginFormContainer").classList.add("hidden");
-          $("activeSessionSummary").innerHTML = `<strong>Signed in as ${session.username}</strong> (${session.mode === "github" ? "GitHub Live Sync" : "Admin Mode"}).`;
+          $("activeSessionSummary").innerHTML = `<strong>Signed in as ${session.username}</strong> (${session.mode === "github" ? "GitHub Live Sync" : "Portfolio Access"}).`;
         } else {
+          $("backToPortfolioBtn").classList.add("hidden");
           $("alreadySignedInBox").classList.add("hidden");
           $("loginFormContainer").classList.remove("hidden");
         }
@@ -255,7 +258,7 @@
             $("loginPassword").value,
             $("loginRemember").checked
           );
-          window.location.href = "./index.html?admin=1";
+          window.location.replace("./index.html");
         } catch (err) {
           errBox.textContent = err.message;
           errBox.classList.remove("hidden");
@@ -281,7 +284,7 @@
             token: $("ghToken").value,
             rememberToken: $("ghRemember").checked
           });
-          window.location.href = "./index.html?admin=1";
+          window.location.replace("./index.html");
         } catch (err) {
           errBox.textContent = err.message;
           errBox.classList.remove("hidden");

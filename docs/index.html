@@ -10,6 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=3" />
+  <script>
+    (() => {
+      try {
+        const raw = sessionStorage.getItem("sp_auth_session") || localStorage.getItem("sp_auth_session");
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && parsed.username) return;
+      } catch {}
+      document.documentElement.style.display = "none";
+      window.location.replace("./login.html");
+    })();
+  </script>
 </head>
 <body>
   <!-- Clean Top Navigation -->
@@ -389,6 +400,6 @@
 
   <script src="./js/default-data.js"></script>
   <script src="./js/storage.js?v=3"></script>
-  <script src="./js/app.js?v=3"></script>
+  <script src="./js/app.js?v=4"></script>
 </body>
 </html>
