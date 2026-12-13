@@ -488,9 +488,12 @@
 
   function renderContact() {
     const p = state.data.profile;
+    if (!p.email || p.email === "sachin.sharma@example.com") {
+      p.email = "bystudiokotlin@gmail.com";
+    }
     const links = [];
     if (p.email) {
-      links.push(`<a class="btn btn-primary" href="mailto:${escapeHtml(p.email)}">Email Me</a>`);
+      links.push(`<a class="btn btn-primary" href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>`);
       links.push(
         `<button class="btn btn-outline" id="copyEmailBtn" data-email="${escapeHtml(p.email)}" type="button">Copy Email</button>`
       );
