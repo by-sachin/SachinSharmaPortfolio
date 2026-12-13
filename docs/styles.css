@@ -3,18 +3,18 @@
    ============================================================ */
 
 :root {
-  --bg: #0b0f17;
-  --bg-tinted: #0f1520;
-  --surface: #131a26;
-  --surface-subtle: #182131;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --text: #f3f5f8;
-  --text-secondary: #cbd5e1;
-  --text-muted: #8b98ab;
-  --accent: #10b981;
-  --accent-hover: #059669;
-  --accent-soft: rgba(16, 185, 129, 0.12);
+  --bg: #ffffff;
+  --bg-tinted: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
   --danger: #ef4444;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -23,19 +23,19 @@
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
 }
 
-[data-theme="light"] {
-  --bg: #ffffff;
-  --bg-tinted: #f8fafc;
-  --surface: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --border: rgba(15, 23, 42, 0.08);
-  --border-hover: rgba(15, 23, 42, 0.18);
-  --text: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --accent: #059669;
-  --accent-hover: #047857;
-  --accent-soft: rgba(5, 150, 105, 0.09);
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --bg-tinted: #131c31;
+  --surface: #162036;
+  --surface-subtle: #1e293b;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-hover: rgba(255, 255, 255, 0.2);
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.14);
 }
 
 *,
@@ -265,12 +265,12 @@ h1, h2, h3, h4, h5 {
   top: 0;
   z-index: 40;
   backdrop-filter: blur(12px);
-  background: rgba(11, 15, 23, 0.85);
+  background: rgba(255, 255, 255, 0.9);
   border-bottom: 1px solid var(--border);
 }
 
-[data-theme="light"] .navbar {
-  background: rgba(255, 255, 255, 0.88);
+[data-theme="dark"] .navbar {
+  background: rgba(15, 23, 42, 0.88);
 }
 
 .nav-inner {
@@ -813,8 +813,8 @@ h1, h2, h3, h4, h5 {
 }
 
 .gallery-overlay-text .badge {
-  background: rgba(16, 185, 129, 0.25);
-  color: #a7f3d0;
+  background: rgba(37, 99, 235, 0.85);
+  color: #ffffff;
   border-color: transparent;
   margin-bottom: 0.35rem;
 }
@@ -1214,6 +1214,72 @@ h1, h2, h3, h4, h5 {
 
 .toast.error {
   border-color: rgba(239, 68, 68, 0.6);
+}
+
+/* ---------------- Live Interactive Tech Fox Companion ---------------- */
+.tech-companion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 54px;
+  height: 54px;
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.14));
+  transition: opacity 0.2s ease;
+}
+
+.tech-companion.hidden-pet {
+  opacity: 0;
+}
+
+.fox-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.22s ease;
+}
+
+.tech-companion.is-perked .fox-svg {
+  transform: scale(1.1);
+}
+
+.tech-companion.is-hopping .fox-svg {
+  transform: translateY(-9px) scale(1.08);
+}
+
+.fox-tail {
+  transform-origin: 54px 52px;
+  animation: foxTailWag 1.8s ease-in-out infinite;
+}
+
+.tech-companion.is-moving .fox-tail {
+  animation-duration: 0.45s;
+}
+
+.fox-eyes {
+  transform-origin: 40px 32px;
+  animation: foxBlink 4.6s infinite;
+}
+
+.fox-pulse {
+  animation: foxPulse 2s ease-in-out infinite;
+}
+
+@keyframes foxTailWag {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes foxBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+
+@keyframes foxPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 
 /* ---------------- Responsive ---------------- */
