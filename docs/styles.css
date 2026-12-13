@@ -1212,6 +1212,13 @@ h1, h2, h3, h4, h5 {
 }
 
 /* ---------------- Live Studio Kotlin Bird Companion ---------------- */
+.pet-toggle-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
 .tech-companion {
   position: fixed;
   top: 0;
@@ -1221,36 +1228,43 @@ h1, h2, h3, h4, h5 {
   z-index: 60;
   pointer-events: none;
   will-change: transform;
-  color: var(--text);
   filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
-  transition: opacity 0.2s ease, color 0.2s ease;
+  transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
 .tech-companion.hidden-pet {
   opacity: 0;
 }
 
-.bird-svg {
+.bird-img {
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  transition: transform 0.22s ease;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.22s ease, filter 0.22s ease;
   animation: birdHover 2.8s ease-in-out infinite;
 }
 
-.tech-companion.is-moving .bird-svg {
+[data-theme="dark"] .pet-toggle-icon,
+[data-theme="dark"] .bird-img {
+  filter: brightness(0) invert(0.95);
+}
+
+.tech-companion.is-moving .bird-img {
   animation: birdGlide 0.45s ease-in-out infinite;
 }
 
 .tech-companion.is-perked {
-  color: var(--accent);
+  filter: drop-shadow(0 6px 14px rgba(37, 99, 235, 0.42));
 }
 
-.tech-companion.is-perked .bird-svg {
+.tech-companion.is-perked .bird-img {
   transform: scale(1.12);
 }
 
-.tech-companion.is-hopping .bird-svg {
+.tech-companion.is-hopping .bird-img {
   transform: translateY(-10px) scale(1.12);
 }
 
