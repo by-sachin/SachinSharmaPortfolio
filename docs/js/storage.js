@@ -242,6 +242,32 @@ const PortfolioStorage = (() => {
     throw new Error("Invalid username or password.");
   }
 
+  async function verifySiteCredentials(username, password) {
+    const cleanUser = (username || "").trim();
+    if (!cleanUser || !password) {
+      throw new Error("Please enter both username and password.");
+    }
+
+    const attemptHashNormalized = await sha256(cleanUser.toLowerCase() + "::" + password);
+    if (cleanUser.toLowerCase() === DEFAULT_ADMIN_USER.toLowerCase() && attemptHashNormalized === DEFAULT_ADMIN_HASH) {
+      return true;
+    }
+
+    const raw = localStorage.getItem(AUTH_CREDS_KEY);
+    if (raw) {
+      const creds = JSON.parse(raw);
+      const attemptHashExact = await sha256(cleanUser + "::" + password);
+      if (
+        cleanUser.toLowerCase() === creds.username.toLowerCase() &&
+        (attemptHashNormalized === creds.passwordHash || attemptHashExact === creds.passwordHash)
+      ) {
+        return true;
+      }
+    }
+
+    throw new Error("Incorrect username or password.");
+  }
+
   function resetLocalAdminAccount() {
     localStorage.removeItem(AUTH_CREDS_KEY);
     logout();
@@ -536,6 +562,7 @@ const PortfolioStorage = (() => {
     hasLocalAdminAccount,
     registerLocalAdmin,
     loginLocalAdmin,
+    verifySiteCredentials,
     resetLocalAdminAccount,
     loginWithGitHub,
     publishToGitHub,

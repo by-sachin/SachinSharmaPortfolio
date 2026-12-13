@@ -62,15 +62,23 @@
   function initTheme() {
     const saved = localStorage.getItem("sp_theme") || "light";
     document.documentElement.setAttribute("data-theme", saved);
-    $("themeIcon").textContent = saved === "dark" ? "☀" : "☾";
+    const applyThemeIcon = (theme) => {
+      const icon = theme === "dark" ? "☀" : "☾";
+      if ($("themeIcon")) $("themeIcon").textContent = icon;
+      if ($("lockThemeIcon")) $("lockThemeIcon").textContent = icon;
+    };
+    applyThemeIcon(saved);
 
-    $("themeToggle").addEventListener("click", () => {
+    const toggleTheme = () => {
       const current = document.documentElement.getAttribute("data-theme");
       const next = current === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("sp_theme", next);
-      $("themeIcon").textContent = next === "dark" ? "☀" : "☾";
-    });
+      applyThemeIcon(next);
+    };
+
+    if ($("themeToggle")) $("themeToggle").addEventListener("click", toggleTheme);
+    if ($("lockThemeToggle")) $("lockThemeToggle").addEventListener("click", toggleTheme);
   }
 
   // ---------- Live Studio Kotlin Bird Companion ----------
@@ -579,7 +587,7 @@
     const isGitHub = state.session && state.session.mode === "github";
 
     $("adminStatusDot").classList.toggle("online", isAdmin);
-    $("adminEntryLabel").textContent = isAdmin ? "Studio" : "Login";
+    $("adminEntryLabel").textContent = isAdmin ? "Studio" : "Admin";
     $("adminBanner").classList.toggle("hidden", !isAdmin);
 
     document.querySelectorAll(".admin-only").forEach((el) => {
@@ -1275,22 +1283,33 @@
       link.addEventListener("click", () => $("navLinks").classList.remove("open"));
     });
 
-    // Admin Entry Buttons -> Dedicated Login Page when logged out, Admin Studio when signed in
+    // Admin Entry Buttons
     const handleAdminClick = () => {
       if (state.session) {
         openStudio("projects");
       } else {
-        window.location.href = "./login.html";
+        openLoginModal();
       }
     };
     $("adminEntryBtn").addEventListener("click", handleAdminClick);
     $("footerLoginLink").addEventListener("click", handleAdminClick);
     $("openStudioBtn").addEventListener("click", () => openStudio("projects"));
 
+    if ($("lockSiteBtn")) {
+      $("lockSiteBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("sp_site_unlock_v2");
+        PortfolioStorage.logout();
+        state.session = null;
+        window.location.reload();
+      });
+    }
+
     $("logoutBtn").addEventListener("click", () => {
       PortfolioStorage.logout();
       state.session = null;
-      window.location.replace("./login.html");
+      closeModal("studioModal");
+      renderAll();
+      toast("Signed out of Admin mode.");
     });
 
     // Quick Add buttons inside sections
@@ -1484,24 +1503,80 @@
     });
   }
 
-  async function init() {
-    state.session = PortfolioStorage.getSession();
-    if (!state.session || !state.session.username) {
-      window.location.replace("./login.html");
-      return;
-    }
+  let appStarted = false;
 
-    initTheme();
-    initTechCompanion();
+  async function startPortfolioApp() {
+    if (appStarted) return;
+    appStarted = true;
+    document.documentElement.classList.remove("site-locked");
     bindEvents();
+    state.session = PortfolioStorage.getSession();
     const loaded = await PortfolioStorage.loadPortfolioData();
     state.data = loaded.data;
     renderAll();
 
-    // Direct admin studio shortcut via URL (?admin=1 or #admin)
-    if (window.location.hash === "#admin" || window.location.search.includes("admin=1")) {
-      openStudio("projects");
+    // Direct admin login shortcut via URL (#login or ?admin=1)
+    if (window.location.hash === "#login" || window.location.hash === "#admin" || window.location.search.includes("admin=1")) {
+      if (state.session) openStudio("projects");
+      else openLoginModal();
     }
+  }
+
+  function initSiteLock() {
+    const form = $("siteLockForm");
+    const passInput = $("siteLockPass");
+    const toggleBtn = $("siteLockTogglePass");
+    const errBox = $("siteLockError");
+    const submitBtn = $("siteLockSubmit");
+
+    if (toggleBtn && passInput) {
+      toggleBtn.addEventListener("click", () => {
+        const isPass = passInput.type === "password";
+        passInput.type = isPass ? "text" : "password";
+        toggleBtn.textContent = isPass ? "Hide" : "Show";
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (errBox) errBox.classList.add("hidden");
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Unlocking...";
+        }
+        try {
+          await PortfolioStorage.verifySiteCredentials($("siteLockUser").value, passInput.value);
+          sessionStorage.setItem("sp_site_unlock_v2", "1");
+          passInput.value = "";
+          await startPortfolioApp();
+        } catch (err) {
+          if (errBox) {
+            errBox.textContent = err.message;
+            errBox.classList.remove("hidden");
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Unlock Portfolio";
+          }
+        }
+      });
+    }
+  }
+
+  async function init() {
+    initTheme();
+    initTechCompanion();
+    initSiteLock();
+
+    const isUnlocked = sessionStorage.getItem("sp_site_unlock_v2") === "1";
+    if (!isUnlocked) {
+      document.documentElement.classList.add("site-locked");
+      return;
+    }
+
+    await startPortfolioApp();
   }
 
   document.addEventListener("DOMContentLoaded", init);

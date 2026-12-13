@@ -1286,7 +1286,34 @@ h1, h2, h3, h4, h5 {
   50% { transform: scaleY(0.92); }
 }
 
-/* ---------------- Dedicated Login Page ---------------- */
+/* ---------------- Site Password Lock Screen ---------------- */
+.site-lock-screen {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: var(--bg);
+}
+
+html.site-locked #navbar,
+html.site-locked #adminBanner,
+html.site-locked main,
+html.site-locked footer {
+  display: none !important;
+}
+
+html.site-locked #siteLockScreen {
+  display: flex !important;
+}
+
+.site-lock-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
 .login-page-body {
   min-height: 100vh;
   display: flex;

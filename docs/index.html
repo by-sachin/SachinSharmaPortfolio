@@ -9,20 +9,49 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
   <script>
     (() => {
       try {
-        const raw = sessionStorage.getItem("sp_auth_session") || localStorage.getItem("sp_auth_session");
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (parsed && parsed.username) return;
+        if (sessionStorage.getItem("sp_site_unlock_v2") === "1") return;
       } catch {}
-      document.documentElement.style.display = "none";
-      window.location.replace("./login.html");
+      document.documentElement.classList.add("site-locked");
     })();
   </script>
 </head>
 <body>
+  <!-- Password Lock Screen (blocks portfolio access until unlocked) -->
+  <div class="site-lock-screen" id="siteLockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="login-card site-lock-card">
+      <div class="site-lock-brand">
+        <img src="./assets/logo.png" alt="Studio Kotlin Logo" class="brand-logo" />
+        <button class="icon-btn" id="lockThemeToggle" type="button" title="Switch theme" aria-label="Toggle theme">
+          <span id="lockThemeIcon">☾</span>
+        </button>
+      </div>
+      <div class="login-header">
+        <span class="section-kicker">Protected Portfolio</span>
+        <h1 id="lockTitle">Sachin Sharma</h1>
+        <p>Enter username and password to access this portfolio.</p>
+      </div>
+      <form class="auth-panel" id="siteLockForm">
+        <div class="form-group">
+          <label for="siteLockUser">Username</label>
+          <input type="text" id="siteLockUser" autocomplete="username" placeholder="Enter username" required autofocus />
+        </div>
+        <div class="form-group">
+          <label for="siteLockPass">Password</label>
+          <div class="password-field-wrap">
+            <input type="password" id="siteLockPass" autocomplete="current-password" placeholder="Enter password" required />
+            <button class="password-toggle-btn" id="siteLockTogglePass" type="button" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="form-error hidden" id="siteLockError"></div>
+        <button class="btn btn-primary btn-full" id="siteLockSubmit" type="submit">Unlock Portfolio</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Clean Top Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -48,9 +77,12 @@
         <button class="icon-btn" id="themeToggle" type="button" title="Switch theme" aria-label="Toggle theme">
           <span id="themeIcon">☾</span>
         </button>
+        <button class="icon-btn" id="lockSiteBtn" type="button" title="Lock portfolio" aria-label="Lock portfolio">
+          🔒
+        </button>
         <button class="btn btn-subtle" id="adminEntryBtn" type="button">
           <span class="status-dot" id="adminStatusDot"></span>
-          <span id="adminEntryLabel">Login</span>
+          <span id="adminEntryLabel">Admin</span>
         </button>
         <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
           ☰
@@ -399,7 +431,7 @@
   </div>
 
   <script src="./js/default-data.js"></script>
-  <script src="./js/storage.js?v=3"></script>
-  <script src="./js/app.js?v=4"></script>
+  <script src="./js/storage.js?v=4"></script>
+  <script src="./js/app.js?v=5"></script>
 </body>
 </html>
