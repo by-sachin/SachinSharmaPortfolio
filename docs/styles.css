@@ -1247,9 +1247,13 @@ h1, h2, h3, h4, h5 {
   animation: birdHover 2.8s ease-in-out infinite;
 }
 
+[data-theme="dark"] .tech-companion {
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.16));
+}
+
 [data-theme="dark"] .pet-toggle-icon,
 [data-theme="dark"] .bird-img {
-  filter: brightness(0) invert(0.95);
+  filter: brightness(0) invert(1);
 }
 
 .tech-companion.is-moving .bird-img {
@@ -1258,6 +1262,10 @@ h1, h2, h3, h4, h5 {
 
 .tech-companion.is-perked {
   filter: drop-shadow(0 6px 14px rgba(37, 99, 235, 0.42));
+}
+
+[data-theme="dark"] .tech-companion.is-perked {
+  filter: drop-shadow(0 6px 16px rgba(59, 130, 246, 0.55));
 }
 
 .tech-companion.is-perked .bird-img {
