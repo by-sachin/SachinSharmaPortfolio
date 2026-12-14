@@ -184,6 +184,20 @@
     $("heroLocation").textContent = p.location || "";
     $("heroJoining").textContent = p.joiningDate || "";
     $("aboutSummary").textContent = p.summary || "";
+    if (!p.website) {
+      p.website = "https://by-sachin.github.io/kotlin-studio/";
+    }
+    const websiteRow = $("aboutWebsiteRow");
+    const websiteLink = $("aboutWebsiteLink");
+    if (websiteRow && websiteLink) {
+      if (p.website) {
+        websiteLink.href = p.website;
+        websiteLink.textContent = p.website.replace(/^https?:\/\//, "").replace(/\/$/, "") + " ↗";
+        websiteRow.classList.remove("hidden");
+      } else {
+        websiteRow.classList.add("hidden");
+      }
+    }
     $("footerName").textContent = p.name || "Sachin Sharma";
     $("footerYear").textContent = new Date().getFullYear();
 
@@ -1199,9 +1213,15 @@
               <input id="profLinkedin" value="${escapeHtml(p.linkedin || "")}" />
             </div>
           </div>
-          <div class="form-group">
-            <label for="profInstagram">Instagram URL</label>
-            <input id="profInstagram" value="${escapeHtml(p.instagram || "")}" placeholder="https://www.instagram.com/..." />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="profInstagram">Instagram URL</label>
+              <input id="profInstagram" value="${escapeHtml(p.instagram || "")}" placeholder="https://www.instagram.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="profWebsite">Website URL (About)</label>
+              <input id="profWebsite" value="${escapeHtml(p.website || "")}" placeholder="https://by-sachin.github.io/kotlin-studio/" />
+            </div>
           </div>
           <button class="btn btn-primary btn-full" type="submit">Save Profile Details</button>
         </form>
@@ -1236,7 +1256,8 @@
         email: $("profEmail").value.trim(),
         github: $("profGithub").value.trim(),
         linkedin: $("profLinkedin").value.trim(),
-        instagram: $("profInstagram").value.trim()
+        instagram: $("profInstagram").value.trim(),
+        website: $("profWebsite").value.trim()
       };
       await persistData("Update profile details");
     };

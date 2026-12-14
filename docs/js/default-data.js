@@ -14,6 +14,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     github: "https://github.com/by-sachin",
     linkedin: "https://www.linkedin.com/in/sachin-sharma-5a311a30b",
     instagram: "https://www.instagram.com/studiokotlin?hvrq=MTd6ZTJ3cG5zdjk0eQ%3D%3D",
+    website: "https://by-sachin.github.io/kotlin-studio/",
     positioning: [
       "GIS & Technology Specialist",
       "Application Developer",
