@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Kotlin — Offline &amp; Service Status</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --border: rgba(255, 255, 255, 0.11);
+      --subtle: rgba(255, 255, 255, 0.05);
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: radial-gradient(circle at 18% 20%, #172554 0%, transparent 48%), radial-gradient(circle at 82% 82%, #3b82f62b 0%, transparent 46%), #0b1120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.25rem, 3vw, 2.5rem);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .preview-banner {
+      display: none;
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      font-size: 0.8rem;
+      color: var(--text);
+      max-width: calc(100vw - 2rem);
+    }
+
+    .preview-banner.visible {
+      display: inline-flex;
+    }
+
+    .preview-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      flex-shrink: 0;
+    }
+
+    .offline-shell {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      position: relative;
+      animation: cardEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--accent);
+      padding: 9px;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-logo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #3b82f61a;
+      color: var(--accent);
+      border: 1px solid #3b82f638;
+    }
+
+    .status-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: statusPulse 1.8s ease-in-out infinite;
+    }
+
+    .status-pill.online {
+      background: rgba(16, 185, 129, 0.16);
+      color: #10b981;
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+
+    .status-pill.online .status-pill-dot {
+      background: #10b981;
+    }
+
+    .hero-block {
+      text-align: center;
+    }
+
+    .illustration-wrap {
+      width: min(190px, 52vw);
+      height: 140px;
+      margin: 0 auto 1.25rem;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      animation: animFloat 3s ease-in-out infinite;
+    }
+
+    .illustration-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .illustration-custom-img {
+      max-width: 100%;
+      max-height: 136px;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.75rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(0.92rem, 1.8vw, 1.02rem);
+      max-width: 52ch;
+      margin: 0 auto 1.65rem;
+    }
+
+    .monitor-panel {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.4rem;
+      text-align: left;
+    }
+
+    .monitor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .monitor-status {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .monitor-countdown {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+    }
+
+    .progress-track {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-top: 0.65rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    .contact-footer {
+      margin-top: 1.8rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .contact-heading {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes animFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes animPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.07); opacity: 0.86; }
+    }
+
+    @keyframes animOrbit {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    @media (max-width: 540px) {
+      .offline-shell { border-radius: 18px; }
+      .brand-bar { margin-bottom: 1.25rem; }
+      .action-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-banner" id="previewBanner">
+    <span class="preview-dot"></span>
+    <span>Preview Mode — Auto-redirect is paused</span>
+  </div>
+
+  <main class="offline-shell" role="main">
+    <header class="brand-bar">
+      <div class="brand-id">
+        <div class="brand-logo-box"><svg class="brand-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M43.7 12.6 L11.6 28.5 L22.4 33.2 L22.7 56 C22.7 66.5 28.5 72.8 39 76.2 L73.7 87.4 L61.4 56.6 L88.4 47.7 L53.2 35.1 Z M41.8 22.5 L30.8 27.9 L44.2 32.3 Z M34.8 38 L65.6 48.1 L30.2 59.1 Z M33.8 66.2 L53.8 59.8 L61.8 75.5 Z"/>
+    </svg></div>
+        <div>
+          <div class="brand-title">Studio Kotlin</div>
+          <div class="brand-sub">Sachin Sharma · Portfolio</div>
+        </div>
+      </div>
+
+      <span class="status-pill" id="statusPill">
+        <span class="status-pill-dot"></span>
+        <span id="statusBadgeText">WEBSITE TEMPORARILY UNAVAILABLE</span>
+      </span>
+    </header>
+
+    <section class="hero-block">
+      <div class="illustration-wrap"><svg class="illustration-svg" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="90" cy="70" r="54" stroke="currentColor" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <circle cx="90" cy="70" r="40" fill="currentColor" fill-opacity="0.08"/>
+      <g transform="translate(52 32) scale(0.76)">
+        <path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M43.7 12.6 L11.6 28.5 L22.4 33.2 L22.7 56 C22.7 66.5 28.5 72.8 39 76.2 L73.7 87.4 L61.4 56.6 L88.4 47.7 L53.2 35.1 Z M41.8 22.5 L30.8 27.9 L44.2 32.3 Z M34.8 38 L65.6 48.1 L30.2 59.1 Z M33.8 66.2 L53.8 59.8 L61.8 75.5 Z"/>
+      </g>
+    </svg></div>
+      <h1>We&#39;ll be right back online</h1>
+      <p class="lead">Sachin Sharma&#39;s portfolio is currently unreachable or your connection is offline. We are automatically checking server status and will return you the moment it is back.</p>
+
+      <div class="monitor-panel">
+        <div class="monitor-top">
+          <span class="monitor-status" id="monitorStatus">Checking primary host availability...</span>
+          <span class="monitor-countdown" id="monitorCountdown">Next check in 10s</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="retryBtn" type="button">Try Reconnecting</button>
+        <a class="btn btn-outline" id="openPrimaryBtn" href="https://by-sachin.github.io/SachinSharmaPortfolio/">Open Main Website ↗</a>
+      </div>
+    </section>
+
+    <footer class="contact-footer">
+      <div class="contact-heading">Need Immediate Assistance?</div>
+      <div class="contact-chips"><a class="contact-chip" href="mailto:bystudiokotlin@gmail.com">✉ bystudiokotlin@gmail.com</a><a class="contact-chip" href="https://by-sachin.github.io/kotlin-studio/" target="_blank" rel="noopener noreferrer">Website ↗</a><a class="contact-chip" href="https://github.com/by-sachin" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="contact-chip" href="https://www.linkedin.com/in/sachin-sharma-5a311a30b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="contact-chip" href="https://www.instagram.com/studiokotlin?hvrq=MTd6ZTJ3cG5zdjk0eQ%3D%3D" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const CONFIG = {"primaryUrl":"https://by-sachin.github.io/SachinSharmaPortfolio/","healthCheckUrl":"https://by-sachin.github.io/SachinSharmaPortfolio/data/portfolio.json","checkIntervalSec":10,"autoRedirect":true,"statusNote":"Checking primary host availability","retryLabel":"Try Reconnecting"};
+      const params = new URLSearchParams(window.location.search);
+      const isPreview = params.get("preview") === "1";
+
+      const statusEl = document.getElementById("monitorStatus");
+      const countdownEl = document.getElementById("monitorCountdown");
+      const progressEl = document.getElementById("progressFill");
+      const statusPill = document.getElementById("statusPill");
+      const statusBadgeText = document.getElementById("statusBadgeText");
+      const retryBtn = document.getElementById("retryBtn");
+      const openPrimaryBtn = document.getElementById("openPrimaryBtn");
+
+      // Safely validate return URL so only same-origin primary website URLs are accepted
+      function resolveReturnUrl() {
+        const rawReturn = params.get("return");
+        if (rawReturn) {
+          try {
+            const parsedReturn = new URL(rawReturn, window.location.href);
+            const parsedPrimary = new URL(CONFIG.primaryUrl);
+            if (parsedReturn.origin === parsedPrimary.origin && /^https?:$/i.test(parsedReturn.protocol)) {
+              return parsedReturn.href;
+            }
+          } catch {}
+        }
+        return CONFIG.primaryUrl;
+      }
+
+      const targetUrl = resolveReturnUrl();
+      if (openPrimaryBtn) openPrimaryBtn.href = targetUrl;
+
+      if (isPreview) {
+        document.getElementById("previewBanner").classList.add("visible");
+        statusEl.textContent = "Preview mode active — live availability monitor paused";
+        countdownEl.textContent = "Auto-redirect ready";
+        progressEl.style.width = "45%";
+        retryBtn.addEventListener("click", () => {
+          statusEl.textContent = "Simulated check complete — website would redirect automatically when online.";
+          progressEl.style.width = "100%";
+          setTimeout(() => { progressEl.style.width = "45%"; }, 1400);
+        });
+        return;
+      }
+
+      let secondsLeft = CONFIG.checkIntervalSec;
+      let checking = false;
+      let redirecting = false;
+
+      async function checkAvailability() {
+        if (checking || redirecting) return;
+        checking = true;
+        statusEl.textContent = "Checking website availability...";
+        progressEl.style.width = "65%";
+
+        if (navigator.onLine === false) {
+          checking = false;
+          statusEl.textContent = "Your internet connection appears offline.";
+          progressEl.style.width = "15%";
+          secondsLeft = CONFIG.checkIntervalSec;
+          return;
+        }
+
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+
+        try {
+          const sep = CONFIG.healthCheckUrl.includes("?") ? "&" : "?";
+          const res = await fetch(CONFIG.healthCheckUrl + sep + "health=" + Date.now(), {
+            method: "GET",
+            mode: "cors",
+            cache: "no-store",
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (timer) clearTimeout(timer);
+
+          if (res.ok) {
+            redirecting = true;
+            statusPill.classList.add("online");
+            statusBadgeText.textContent = "BACK ONLINE";
+            statusEl.textContent = "Website is back online! Redirecting you now...";
+            countdownEl.textContent = "Connected";
+            progressEl.style.width = "100%";
+            setTimeout(() => {
+              window.location.replace(targetUrl);
+            }, 900);
+            return;
+          }
+          statusEl.textContent = "Primary host returned HTTP " + res.status + ". Retrying shortly...";
+        } catch {
+          if (timer) clearTimeout(timer);
+          statusEl.textContent = CONFIG.statusNote + " (currently unreachable)...";
+        } finally {
+          checking = false;
+          if (!redirecting) {
+            progressEl.style.width = "22%";
+            secondsLeft = CONFIG.checkIntervalSec;
+          }
+        }
+      }
+
+      retryBtn.addEventListener("click", checkAvailability);
+      window.addEventListener("online", () => {
+        statusEl.textContent = "Connection restored — verifying website...";
+        checkAvailability();
+      });
+
+      if (CONFIG.autoRedirect) {
+        setInterval(() => {
+          if (checking || redirecting) return;
+          secondsLeft -= 1;
+          if (secondsLeft <= 0) {
+            countdownEl.textContent = "Checking now...";
+            checkAvailability();
+          } else {
+            countdownEl.textContent = "Next check in " + secondsLeft + "s";
+          }
+        }, 1000);
+      } else {
+        countdownEl.textContent = "Auto-redirect disabled";
+      }
+
+      checkAvailability();
+    })();
+  </script>
+</body>
+</html>

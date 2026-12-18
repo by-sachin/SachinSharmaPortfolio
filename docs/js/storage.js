@@ -518,9 +518,70 @@ const PortfolioStorage = (() => {
       token
     });
 
+    // Also keep Service Worker offline.html and independent offline-fallback/ synced
+    if (window.OfflinePageBuilder && payload.offlinePage) {
+      const mergedCfg = window.OfflinePageBuilder.mergeOfflineConfig(payload.offlinePage);
+      const standaloneHtml = window.OfflinePageBuilder.buildStandaloneOfflineHtml(mergedCfg);
+      const htmlBase64 = utf8ToBase64(standaloneHtml);
+      const cfgBase64 = utf8ToBase64(JSON.stringify(mergedCfg, null, 2));
+
+      await putGitHubFile({
+        owner,
+        repo,
+        branch,
+        filePath: `${prefix}offline.html`,
+        base64Content: htmlBase64,
+        message: "Sync custom offline fallback page",
+        token
+      });
+
+      await putGitHubFile({
+        owner,
+        repo,
+        branch,
+        filePath: "offline-fallback/index.html",
+        base64Content: htmlBase64,
+        message: "Sync standalone independent offline fallback page",
+        token
+      });
+
+      await putGitHubFile({
+        owner,
+        repo,
+        branch,
+        filePath: "offline-fallback/offline-config.json",
+        base64Content: cfgBase64,
+        message: "Sync offline fallback config JSON",
+        token
+      });
+    }
+
     // Save cleaned relative-URL data locally too
     await saveLocalPortfolioData(payload);
+    syncOfflineHtmlToServiceWorker(payload.offlinePage);
     return payload;
+  }
+
+  function syncOfflineHtmlToServiceWorker(offlinePageCfg) {
+    if (!window.OfflinePageBuilder || !offlinePageCfg) return;
+    try {
+      const html = window.OfflinePageBuilder.buildStandaloneOfflineHtml(offlinePageCfg);
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: "UPDATE_OFFLINE_HTML", html });
+      } else if ("caches" in window) {
+        caches.open("sachin-portfolio-offline-v1").then((cache) =>
+          cache.put(
+            new Request("./offline.html"),
+            new Response(html, {
+              status: 200,
+              headers: { "Content-Type": "text/html; charset=utf-8" }
+            })
+          )
+        );
+      }
+    } catch {
+      // Ignore cache update errors
+    }
   }
 
   // ---------- Client-side Image Compression ----------
@@ -566,6 +627,7 @@ const PortfolioStorage = (() => {
     resetLocalAdminAccount,
     loginWithGitHub,
     publishToGitHub,
+    syncOfflineHtmlToServiceWorker,
     getSession,
     logout,
     getSavedGitHubConfig,

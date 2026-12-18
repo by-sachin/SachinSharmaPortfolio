@@ -1,0 +1,3 @@
+name = "sachin-portfolio-offline-fallback"
+compatibility_date = "2026-12-18"
+pages_build_output_dir = "."

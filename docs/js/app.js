@@ -688,6 +688,7 @@
     if (tab === "achievements") return renderAchievementsStudio(body);
     if (tab === "gallery") return renderGalleryStudio(body);
     if (tab === "profile") return renderProfileStudio(body);
+    if (tab === "offline") return renderOfflineStudio(body);
   }
 
   function renderImageUploaderHtml(currentImage, label = "Upload Image (Optional)") {
@@ -1298,6 +1299,479 @@
     };
   }
 
+  // ---------- Offline / Unavailable Page Customizer Studio ----------
+  function renderOfflineStudio(container) {
+    if (!window.OfflinePageBuilder) {
+      container.innerHTML = `<div class="info-callout">Offline template builder not loaded.</div>`;
+      return;
+    }
+
+    const cfg = window.OfflinePageBuilder.mergeOfflineConfig(state.data.offlinePage);
+    const presets = window.OfflinePageBuilder.OFFLINE_COLOR_PRESETS;
+
+    container.innerHTML = `
+      <div class="offline-studio-grid">
+        <form class="studio-form-card" id="offlineStudioForm">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.85rem;flex-wrap:wrap">
+            <h3 style="margin:0">Customize Offline / Unavailable Page</h3>
+            <button class="btn btn-sm btn-ghost" id="offResetDefaultsBtn" type="button">Reset Defaults</button>
+          </div>
+
+          <div class="offline-section-box">
+            <div class="offline-section-title">1. Background &amp; Colors</div>
+            <div class="preset-row">
+              ${Object.entries(presets)
+                .map(
+                  ([key, p]) =>
+                    `<button class="btn btn-sm btn-outline" data-off-preset="${key}" type="button">${escapeHtml(p.label)}</button>`
+                )
+                .join("")}
+            </div>
+            <div class="form-group">
+              <label for="offBgStyle">Background Style</label>
+              <select id="offBgStyle">
+                <option value="mesh" ${cfg.bgStyle === "mesh" ? "selected" : ""}>Ambient Glow Mesh</option>
+                <option value="gradient" ${cfg.bgStyle === "gradient" ? "selected" : ""}>Smooth Linear Gradient</option>
+                <option value="solid" ${cfg.bgStyle === "solid" ? "selected" : ""}>Clean Solid Color</option>
+              </select>
+            </div>
+            <div class="color-row">
+              <div class="form-group color-field">
+                <label for="offBgColor">Background</label>
+                <input id="offBgColor" type="color" value="${escapeHtml(cfg.bgColor)}" />
+              </div>
+              <div class="form-group color-field">
+                <label for="offBgSecondary">Gradient / Glow</label>
+                <input id="offBgSecondary" type="color" value="${escapeHtml(cfg.bgSecondary)}" />
+              </div>
+              <div class="form-group color-field">
+                <label for="offCardBg">Card Surface</label>
+                <input id="offCardBg" type="color" value="${escapeHtml(cfg.cardBg)}" />
+              </div>
+              <div class="form-group color-field">
+                <label for="offTextColor">Heading &amp; Text</label>
+                <input id="offTextColor" type="color" value="${escapeHtml(cfg.textColor)}" />
+              </div>
+              <div class="form-group color-field">
+                <label for="offMutedColor">Muted Text</label>
+                <input id="offMutedColor" type="color" value="${escapeHtml(cfg.mutedColor)}" />
+              </div>
+              <div class="form-group color-field">
+                <label for="offAccentColor">Accent Color</label>
+                <input id="offAccentColor" type="color" value="${escapeHtml(cfg.accentColor)}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="offline-section-box">
+            <div class="offline-section-title">2. Logo &amp; Brand Identity</div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offBrandName">Brand Name</label>
+                <input id="offBrandName" value="${escapeHtml(cfg.brandName)}" required />
+              </div>
+              <div class="form-group">
+                <label for="offBrandSub">Brand Subtitle</label>
+                <input id="offBrandSub" value="${escapeHtml(cfg.brandSub)}" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="offBadgeText">Status Pill Text</label>
+              <input id="offBadgeText" value="${escapeHtml(cfg.badgeText)}" />
+            </div>
+            <div class="form-group">
+              <label for="offLogoUrl">Custom Logo Image URL or Upload</label>
+              <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.45rem">
+                <input id="offLogoUrl" placeholder="Leave blank for built-in Studio Kotlin bird SVG" value="${escapeHtml(cfg.logoDataUrl && !cfg.logoDataUrl.startsWith("data:") ? cfg.logoDataUrl : "")}" />
+                <label class="btn btn-sm btn-outline" style="cursor:pointer;white-space:nowrap">
+                  Upload
+                  <input type="file" id="offLogoFile" accept="image/*" style="display:none" />
+                </label>
+                <button class="btn btn-sm btn-ghost" id="offLogoClear" type="button">Default</button>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offLogoShape">Logo Frame Shape</label>
+                <select id="offLogoShape">
+                  <option value="rounded" ${cfg.logoShape === "rounded" ? "selected" : ""}>Rounded</option>
+                  <option value="circle" ${cfg.logoShape === "circle" ? "selected" : ""}>Circle</option>
+                  <option value="square" ${cfg.logoShape === "square" ? "selected" : ""}>Square</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="offLogoSize">Logo Size (<span id="offLogoSizeVal">${cfg.logoSize}px</span>)</label>
+                <input id="offLogoSize" type="range" min="36" max="88" value="${cfg.logoSize}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="offline-section-box">
+            <div class="offline-section-title">3. Heading, Description &amp; Typography</div>
+            <div class="form-group">
+              <label for="offHeading">Main Heading</label>
+              <input id="offHeading" value="${escapeHtml(cfg.heading)}" required />
+            </div>
+            <div class="form-group">
+              <label for="offDescription">Description</label>
+              <textarea id="offDescription" rows="3">${escapeHtml(cfg.description)}</textarea>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offRetryLabel">Retry Button Text</label>
+                <input id="offRetryLabel" value="${escapeHtml(cfg.retryLabel)}" />
+              </div>
+              <div class="form-group">
+                <label for="offStatusNote">Health Monitor Note</label>
+                <input id="offStatusNote" value="${escapeHtml(cfg.statusNote)}" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offFontPreset">Typography Preset</label>
+                <select id="offFontPreset">
+                  <option value="space-inter" ${cfg.fontPreset === "space-inter" ? "selected" : ""}>Space Grotesk + Inter</option>
+                  <option value="plus-jakarta" ${cfg.fontPreset === "plus-jakarta" ? "selected" : ""}>Plus Jakarta Sans</option>
+                  <option value="poppins" ${cfg.fontPreset === "poppins" ? "selected" : ""}>Poppins</option>
+                  <option value="jetbrains-mono" ${cfg.fontPreset === "jetbrains-mono" ? "selected" : ""}>JetBrains Mono + Inter</option>
+                  <option value="system" ${cfg.fontPreset === "system" ? "selected" : ""}>System UI (Zero External Fonts)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="offHeadingScale">Heading Size</label>
+                <select id="offHeadingScale">
+                  <option value="sm" ${cfg.headingScale === "sm" ? "selected" : ""}>Compact</option>
+                  <option value="md" ${cfg.headingScale === "md" ? "selected" : ""}>Balanced</option>
+                  <option value="lg" ${cfg.headingScale === "lg" ? "selected" : ""}>Bold Display</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="offCustomFont">Custom Google Font Name (Optional)</label>
+              <input id="offCustomFont" placeholder="e.g. Outfit, DM Sans, Sora" value="${escapeHtml(cfg.customFontName || "")}" />
+            </div>
+          </div>
+
+          <div class="offline-section-box">
+            <div class="offline-section-title">4. Illustrations &amp; Animations</div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offIllustration">Illustration</label>
+                <select id="offIllustration">
+                  <option value="origami-bird" ${cfg.illustration === "origami-bird" ? "selected" : ""}>Studio Kotlin Origami Bird</option>
+                  <option value="satellite-radar" ${cfg.illustration === "satellite-radar" ? "selected" : ""}>GIS Satellite Signal</option>
+                  <option value="cloud-maintenance" ${cfg.illustration === "cloud-maintenance" ? "selected" : ""}>Cloud Sync Maintenance</option>
+                  <option value="pulse-orb" ${cfg.illustration === "pulse-orb" ? "selected" : ""}>Minimal Pulse Beacon</option>
+                  <option value="custom" ${cfg.illustration === "custom" ? "selected" : ""}>Custom Image URL</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="offCustomIllusUrl">Custom Illustration URL</label>
+                <input id="offCustomIllusUrl" placeholder="https://..." value="${escapeHtml(cfg.customIllustrationUrl || "")}" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offAnimStyle">Animation Style</label>
+                <select id="offAnimStyle">
+                  <option value="float" ${cfg.animationStyle === "float" ? "selected" : ""}>Smooth Float</option>
+                  <option value="pulse" ${cfg.animationStyle === "pulse" ? "selected" : ""}>Soft Pulse</option>
+                  <option value="orbit" ${cfg.animationStyle === "orbit" ? "selected" : ""}>Gentle Tilt Hover</option>
+                  <option value="none" ${cfg.animationStyle === "none" ? "selected" : ""}>Static (No Motion)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="offAnimSpeed">Animation Speed</label>
+                <select id="offAnimSpeed">
+                  <option value="slow" ${cfg.animationSpeed === "slow" ? "selected" : ""}>Slow &amp; Calm</option>
+                  <option value="normal" ${cfg.animationSpeed === "normal" ? "selected" : ""}>Normal</option>
+                  <option value="fast" ${cfg.animationSpeed === "fast" ? "selected" : ""}>Lively</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="offline-section-box">
+            <div class="offline-section-title">5. Contact Info &amp; Social Links</div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="offShowContact" ${cfg.showContact ? "checked" : ""} />
+              <span>Show contact &amp; social links on offline page</span>
+            </label>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offEmail">Email</label>
+                <input id="offEmail" type="email" value="${escapeHtml(cfg.contactEmail || "")}" />
+              </div>
+              <div class="form-group">
+                <label for="offPhone">Phone (Optional)</label>
+                <input id="offPhone" value="${escapeHtml(cfg.contactPhone || "")}" placeholder="+91..." />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offWebsite">Website URL</label>
+                <input id="offWebsite" value="${escapeHtml(cfg.websiteUrl || "")}" />
+              </div>
+              <div class="form-group">
+                <label for="offGithub">GitHub URL</label>
+                <input id="offGithub" value="${escapeHtml(cfg.githubUrl || "")}" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offLinkedin">LinkedIn URL</label>
+                <input id="offLinkedin" value="${escapeHtml(cfg.linkedinUrl || "")}" />
+              </div>
+              <div class="form-group">
+                <label for="offInstagram">Instagram URL</label>
+                <input id="offInstagram" value="${escapeHtml(cfg.instagramUrl || "")}" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offCustomSocialLabel">Custom Link Label</label>
+                <input id="offCustomSocialLabel" placeholder="e.g. Status Page" value="${escapeHtml(cfg.customSocialLabel || "")}" />
+              </div>
+              <div class="form-group">
+                <label for="offCustomSocialUrl">Custom Link URL</label>
+                <input id="offCustomSocialUrl" placeholder="https://..." value="${escapeHtml(cfg.customSocialUrl || "")}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="offline-section-box">
+            <div class="offline-section-title">6. Independent Hosting &amp; Auto-Recovery</div>
+            <div class="info-callout" style="margin-bottom:0.75rem">
+              <strong>Independent Fallback:</strong> Host the generated standalone page on Cloudflare Pages, Netlify, Vercel, or Surge (files in <code>offline-fallback/</code>) and paste its URL below so visitors seamlessly fail over even if GitHub Pages goes down.
+            </div>
+            <div class="form-group">
+              <label for="offFallbackUrl">Independent Fallback Host URL (Optional)</label>
+              <input id="offFallbackUrl" placeholder="https://your-fallback.pages.dev" value="${escapeHtml(cfg.fallbackUrl || "")}" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offPrimaryUrl">Primary Website URL</label>
+                <input id="offPrimaryUrl" value="${escapeHtml(cfg.primaryUrl)}" />
+              </div>
+              <div class="form-group">
+                <label for="offHealthUrl">Health Check JSON URL</label>
+                <input id="offHealthUrl" value="${escapeHtml(cfg.healthCheckUrl)}" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="offInterval">Auto-Check Interval (seconds)</label>
+                <input id="offInterval" type="number" min="5" max="120" value="${cfg.checkIntervalSec}" />
+              </div>
+              <div class="form-group" style="display:flex;align-items:flex-end">
+                <label class="checkbox-row" style="margin-bottom:0.55rem">
+                  <input type="checkbox" id="offAutoRedirect" ${cfg.autoRedirect ? "checked" : ""} />
+                  <span>Auto-redirect when online</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit">Save &amp; Sync Offline Page</button>
+        </form>
+
+        <div class="offline-preview-pane">
+          <div class="preview-toolbar">
+            <div class="viewport-switch" id="offViewportSwitch">
+              <button class="viewport-btn active" data-vp="desktop" type="button">Desktop</button>
+              <button class="viewport-btn" data-vp="tablet" type="button">Tablet</button>
+              <button class="viewport-btn" data-vp="mobile" type="button">Mobile</button>
+            </div>
+            <button class="btn btn-sm btn-primary" id="offFullPreviewBtn" type="button">Preview Full Page ↗</button>
+          </div>
+
+          <div class="preview-frame-shell">
+            <iframe class="preview-iframe" id="offPreviewFrame" title="Offline Page Live Preview" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+
+          <div class="offline-export-actions">
+            <button class="btn btn-sm btn-outline" id="offDownloadHtmlBtn" type="button">Download Standalone index.html</button>
+            <button class="btn btn-sm btn-outline" id="offCopyWorkerBtn" type="button">Copy Cloudflare Worker</button>
+            <button class="btn btn-sm btn-ghost" id="offTestModeBtn" type="button">Test Outage Flow</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    let pendingLogoDataUrl = cfg.logoDataUrl || "";
+
+    function readDraftConfig() {
+      const urlLogo = $("offLogoUrl").value.trim();
+      return window.OfflinePageBuilder.mergeOfflineConfig({
+        bgStyle: $("offBgStyle").value,
+        bgColor: $("offBgColor").value,
+        bgSecondary: $("offBgSecondary").value,
+        cardBg: $("offCardBg").value,
+        textColor: $("offTextColor").value,
+        mutedColor: $("offMutedColor").value,
+        accentColor: $("offAccentColor").value,
+        brandName: $("offBrandName").value.trim() || "Studio Kotlin",
+        brandSub: $("offBrandSub").value.trim(),
+        badgeText: $("offBadgeText").value.trim() || "WEBSITE UNAVAILABLE",
+        logoDataUrl: pendingLogoDataUrl.startsWith("data:") ? pendingLogoDataUrl : urlLogo || pendingLogoDataUrl,
+        logoShape: $("offLogoShape").value,
+        logoSize: Number($("offLogoSize").value) || 52,
+        heading: $("offHeading").value.trim() || "We'll be right back online",
+        description: $("offDescription").value.trim(),
+        retryLabel: $("offRetryLabel").value.trim() || "Try Reconnecting",
+        statusNote: $("offStatusNote").value.trim() || "Checking primary host availability",
+        fontPreset: $("offFontPreset").value,
+        headingScale: $("offHeadingScale").value,
+        customFontName: $("offCustomFont").value.trim(),
+        illustration: $("offIllustration").value,
+        customIllustrationUrl: $("offCustomIllusUrl").value.trim(),
+        animationStyle: $("offAnimStyle").value,
+        animationSpeed: $("offAnimSpeed").value,
+        showContact: $("offShowContact").checked,
+        contactEmail: $("offEmail").value.trim(),
+        contactPhone: $("offPhone").value.trim(),
+        websiteUrl: $("offWebsite").value.trim(),
+        githubUrl: $("offGithub").value.trim(),
+        linkedinUrl: $("offLinkedin").value.trim(),
+        instagramUrl: $("offInstagram").value.trim(),
+        customSocialLabel: $("offCustomSocialLabel").value.trim(),
+        customSocialUrl: $("offCustomSocialUrl").value.trim(),
+        fallbackUrl: $("offFallbackUrl").value.trim(),
+        primaryUrl: $("offPrimaryUrl").value.trim(),
+        healthCheckUrl: $("offHealthUrl").value.trim(),
+        checkIntervalSec: Number($("offInterval").value) || 10,
+        autoRedirect: $("offAutoRedirect").checked
+      });
+    }
+
+    function refreshLivePreview() {
+      const draft = readDraftConfig();
+      $("offLogoSizeVal").textContent = draft.logoSize + "px";
+      const html = window.OfflinePageBuilder.buildStandaloneOfflineHtml(draft);
+      const frame = $("offPreviewFrame");
+      if (frame) {
+        frame.srcdoc = html.replace(
+          'const isPreview = params.get("preview") === "1";',
+          "const isPreview = true;"
+        );
+      }
+    }
+
+    const form = $("offlineStudioForm");
+    form.addEventListener("input", refreshLivePreview);
+    form.addEventListener("change", refreshLivePreview);
+
+    container.querySelectorAll("[data-off-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = presets[btn.dataset.offPreset];
+        if (!p) return;
+        $("offBgStyle").value = p.bgStyle;
+        $("offBgColor").value = p.bgColor;
+        $("offBgSecondary").value = p.bgSecondary;
+        $("offCardBg").value = p.cardBg;
+        $("offTextColor").value = p.textColor;
+        $("offMutedColor").value = p.mutedColor;
+        $("offAccentColor").value = p.accentColor;
+        refreshLivePreview();
+      });
+    });
+
+    $("offLogoFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        pendingLogoDataUrl = await PortfolioStorage.compressImageFile(file, 320, 0.9);
+        $("offLogoUrl").value = "";
+        refreshLivePreview();
+        toast("Custom offline logo loaded.");
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+
+    $("offLogoUrl").addEventListener("input", () => {
+      pendingLogoDataUrl = $("offLogoUrl").value.trim();
+      refreshLivePreview();
+    });
+
+    $("offLogoClear").addEventListener("click", () => {
+      pendingLogoDataUrl = "";
+      $("offLogoUrl").value = "";
+      $("offLogoFile").value = "";
+      refreshLivePreview();
+    });
+
+    $("offViewportSwitch").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-vp]");
+      if (!btn) return;
+      $("offViewportSwitch").querySelectorAll(".viewport-btn").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      const frame = $("offPreviewFrame");
+      frame.classList.remove("vp-tablet", "vp-mobile");
+      if (btn.dataset.vp === "tablet") frame.classList.add("vp-tablet");
+      if (btn.dataset.vp === "mobile") frame.classList.add("vp-mobile");
+    });
+
+    $("offFullPreviewBtn").addEventListener("click", () => {
+      const draft = readDraftConfig();
+      const html = window.OfflinePageBuilder.buildStandaloneOfflineHtml(draft).replace(
+        'const isPreview = params.get("preview") === "1";',
+        "const isPreview = true;"
+      );
+      const blob = new Blob([html], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank", "noopener");
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    });
+
+    $("offDownloadHtmlBtn").addEventListener("click", () => {
+      const draft = readDraftConfig();
+      const html = window.OfflinePageBuilder.buildStandaloneOfflineHtml(draft);
+      const blob = new Blob([html], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Downloaded standalone index.html for independent hosting.");
+    });
+
+    $("offCopyWorkerBtn").addEventListener("click", async () => {
+      const draft = readDraftConfig();
+      const script = window.OfflinePageBuilder.buildCloudflareWorkerScript(draft.fallbackUrl);
+      await navigator.clipboard?.writeText(script);
+      toast("Copied Cloudflare Worker failover script!");
+    });
+
+    $("offTestModeBtn").addEventListener("click", () => {
+      const draft = readDraftConfig();
+      const target = draft.fallbackUrl
+        ? `${draft.fallbackUrl}${draft.fallbackUrl.includes("?") ? "&" : "?"}return=${encodeURIComponent(window.location.href)}`
+        : `./offline.html?return=${encodeURIComponent(window.location.href)}`;
+      window.open(target, "_blank", "noopener");
+    });
+
+    $("offResetDefaultsBtn").addEventListener("click", () => {
+      state.data.offlinePage = { ...window.OfflinePageBuilder.DEFAULT_OFFLINE_CONFIG };
+      renderStudio();
+      toast("Reset offline page settings to defaults (save to apply).");
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const draft = readDraftConfig();
+      state.data.offlinePage = draft;
+      localStorage.setItem("sp_offline_monitor_cfg", JSON.stringify(draft));
+      PortfolioStorage.syncOfflineHtmlToServiceWorker(draft);
+      await persistData("Update custom offline fallback page");
+      toast("Offline page saved & synced to Service Worker cache!");
+    });
+
+    refreshLivePreview();
+  }
+
   // ---------- Event Delegation & Initialization ----------
   function bindEvents() {
     // Mobile Menu
@@ -1531,6 +2005,104 @@
 
   let appStarted = false;
 
+  let monitorStarted = false;
+  let consecutivePingFailures = 0;
+  let outageRedirecting = false;
+
+  function getMonitorConfig() {
+    let raw = state.data && state.data.offlinePage ? state.data.offlinePage : null;
+    if (!raw) {
+      try {
+        const cached = localStorage.getItem("sp_offline_monitor_cfg");
+        if (cached) raw = JSON.parse(cached);
+      } catch {}
+    }
+    return window.OfflinePageBuilder
+      ? window.OfflinePageBuilder.mergeOfflineConfig(raw)
+      : { fallbackUrl: "", checkIntervalSec: 12 };
+  }
+
+  function redirectToOfflineFallback(preferIndependentHost) {
+    if (outageRedirecting) return;
+    outageRedirecting = true;
+    const cfg = getMonitorConfig();
+    const returnUrl = encodeURIComponent(window.location.href);
+    if (preferIndependentHost && cfg.fallbackUrl && navigator.onLine !== false) {
+      const sep = cfg.fallbackUrl.includes("?") ? "&" : "?";
+      window.location.replace(`${cfg.fallbackUrl}${sep}return=${returnUrl}`);
+    } else {
+      window.location.replace(`./offline.html?return=${returnUrl}`);
+    }
+  }
+
+  function initAvailabilityMonitor() {
+    if (monitorStarted || window.location.protocol === "file:") return;
+    monitorStarted = true;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("./sw.js")
+        .then(() => {
+          const cfg = getMonitorConfig();
+          PortfolioStorage.syncOfflineHtmlToServiceWorker(cfg);
+        })
+        .catch(() => {});
+    }
+
+    let offlineTimer = null;
+    window.addEventListener("offline", () => {
+      clearTimeout(offlineTimer);
+      offlineTimer = setTimeout(() => {
+        if (navigator.onLine === false) {
+          redirectToOfflineFallback(false);
+        }
+      }, 1200);
+    });
+
+    window.addEventListener("online", () => {
+      clearTimeout(offlineTimer);
+      consecutivePingFailures = 0;
+    });
+
+    async function checkHostHealth() {
+      if (document.visibilityState !== "visible" || outageRedirecting) return;
+      if (navigator.onLine === false) {
+        redirectToOfflineFallback(false);
+        return;
+      }
+
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+      try {
+        const res = await fetch("./data/portfolio.json?ping=" + Date.now(), {
+          method: "GET",
+          cache: "no-store",
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (timer) clearTimeout(timer);
+        if (res.status >= 500) {
+          consecutivePingFailures += 1;
+        } else {
+          consecutivePingFailures = 0;
+        }
+      } catch {
+        if (timer) clearTimeout(timer);
+        consecutivePingFailures += 1;
+      }
+
+      if (consecutivePingFailures >= 2) {
+        redirectToOfflineFallback(navigator.onLine !== false);
+      }
+    }
+
+    const cfg = getMonitorConfig();
+    const intervalMs = Math.max(10000, (Number(cfg.checkIntervalSec) || 15) * 1000);
+    setInterval(checkHostHealth, intervalMs);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") checkHostHealth();
+    });
+  }
+
   async function startPortfolioApp() {
     if (appStarted) return;
     appStarted = true;
@@ -1539,6 +2111,14 @@
     state.session = PortfolioStorage.getSession();
     const loaded = await PortfolioStorage.loadPortfolioData();
     state.data = loaded.data;
+
+    if (state.data && state.data.offlinePage) {
+      try {
+        localStorage.setItem("sp_offline_monitor_cfg", JSON.stringify(state.data.offlinePage));
+      } catch {}
+      PortfolioStorage.syncOfflineHtmlToServiceWorker(state.data.offlinePage);
+    }
+
     renderAll();
 
     // Direct admin login shortcut via URL (#login or ?admin=1)
@@ -1595,6 +2175,7 @@
     initTheme();
     initTechCompanion();
     initSiteLock();
+    initAvailabilityMonitor();
 
     const isUnlocked = sessionStorage.getItem("sp_site_unlock_v2") === "1";
     if (!isUnlocked) {
